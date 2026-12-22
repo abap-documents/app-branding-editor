@@ -1,2 +1,8 @@
 # app-branding-editor
+
 Visual editor for corporate design profiles shared across ABAP document formats.
+
+[Open the designer](https://abap-documents.github.io/app-branding-editor/). Choose a preset, edit colors and upload a small PNG or JPEG.
+Export JSON for Studio or ABAP for [abap-branding](https://github.com/abap-documents/abap-branding). The ABAP snippet excludes binary logo content. Use the independent ABAP preview helper to build a two-color inline style. The interactive page runs locally in the browser without SAP or an upload service.
+
+Install the tagged source with abapGit in its own package. Use the paired -702 tag on older systems. Run `npm ci` and `npm test` on Node 22. Checks use synthetic data and transpiled ABAP. Target system activation remains unverified.
