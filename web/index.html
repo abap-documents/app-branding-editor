@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brand studio · ABAP Documents</title>
+<style>
+*{box-sizing:border-box}body{background:#edf1f3;color:#193548;margin:0;font:16px/1.5 system-ui}main{max-width:1180px;margin:auto;padding:3vw}a{color:#17665a}h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;margin:.4em 0}section{display:grid;grid-template-columns: minmax(280px,1fr) 2fr;gap:4vw}form{display:grid;gap:12px;align-content:start}input,select,button{display:block;width:100%;padding:.55rem;border:1px solid #b7c7cf;border-radius:6px;min-height:42px;font:inherit;background:white}button{background:#18584f;color:white;cursor:pointer}article{background:white;box-shadow:0 12px 35px #0f304320;min-height:550px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:.85em}th,td{text-align:left;padding:.6em}.lined td{border-bottom:1px solid #ccd6dc}.striped tr:nth-child(even){background:#eff4f5}footer{margin-top:5em;border-top:1px solid;padding-top:1em;font-size:.75em}img{max-width:38%;max-height:70px}output{color:#8f3422}nav{display:flex;gap:1em;flex-wrap:wrap}@media(max-width:750px){section{display:block}article{margin-top:22px}} </style>
+<main><nav><a href="/">ABAP Documents</a><a href="/app-document-studio/projects.html">Document Studio</a><a href="https://github.com/abap-documents/app-branding-editor">Source</a></nav>
+<h1>Brand studio</h1><p>Design a profile for your documents. Files stay in this browser.</p><section>
+<form id="settings"><label>Design<select id="name"></select></label>
+<label>Primary color<input id="primary" type="color"></label><label>Accent color<input id="accent" type="color"></label>
+<label>Typeface<select id="font"><option>Arial</option><option>Georgia</option><option>Verdana</option></select></label>
+<label>Text size (pt)<input id="size" type="number" min="8" max="24"></label><label>Margin (mm)<input type="number" id="margin" min="5" max="40"></label>
+<label>Table<select id="table_style"><option>lined</option><option>striped</option><option>plain</option></select></label>
+<label>Header<input id="header" maxlength="100"></label><label>Footer<input id="footer" maxlength="100"></label>
+<label>Logo (PNG or JPEG, max 100 KB)<input type="file" id="image" accept="image/png,image/jpeg"></label><button type="button" id="clear">Remove logo</button>
+<label>Load profile<input type="file" id="open" accept=".json"></label><button type="button" id="json">Export JSON</button><button type="button" id="abap">Export ABAP</button>
+<output id="status"></output></form>
+<article id="paper"><img id="logo" alt="" hidden><h2 id="company"></h2><p>SO-4711 · North GmbH</p><h3 id="title">Order confirmation</h3>
+<table><thead><tr><th>Item</th><th>Qty</th><th>EUR</th></tr></thead><tbody><tr><td>Pump</td><td>2</td><td>246.90</td></tr><tr><td>Installation</td><td>1.5</td><td>127.50</td></tr></tbody></table>
+<p>Net 374.40 EUR</p><strong>Total 445.54 EUR</strong><footer id="note"></footer></article></section></main>
+<script type="module" src="editor.mjs"></script></html>
