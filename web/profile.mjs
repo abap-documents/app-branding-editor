@@ -10,7 +10,7 @@ export function preset(name){
  return {name,primary,accent,font,table_style,size:11,margin:18,header:'Example AG',footer:'Sample document',logo:''};
 }
 export function validate(p){
- if(!Object.hasOwn(themes,p.name)||![p.primary,p.accent].every(c=>/^#[0-9a-f]{6}$/i.test(c))||
+ if(!p||typeof p!=='object'||!Object.hasOwn(themes,p.name)||![p.primary,p.accent].every(c=>/^#[0-9a-f]{6}$/i.test(c))||
  !['Arial','Georgia','Verdana'].includes(p.font)||!['lined','striped','plain'].includes(p.table_style)||
  !Number.isInteger(p.size)||p.size<8||p.size>24||!Number.isInteger(p.margin)||p.margin<5||p.margin>40||
  ![p.header,p.footer].every(x=>typeof x==='string'&&x.length<=100&&!/[\r\n]/.test(x))||
