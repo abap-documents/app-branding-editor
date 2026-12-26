@@ -20,12 +20,20 @@ el('settings').onsubmit=e=>e.preventDefault();
 el('name').oninput=()=>paint({...preset(el('name').value),header:profile.header,footer:profile.footer,logo:profile.logo});
 el('settings').oninput=run(()=>paint(read()));
 el('image').onchange=run(async()=>{
- const f=el('image').files[0];if(!['image/png','image/jpeg'].includes(f.type)||f.size>100000)throw Error('Choose a small PNG or JPEG');
+ const f=el('image').files[0];if(!f)return;
+ if(!['image/png','image/jpeg'].includes(f.type)||f.size>100000)throw Error('Choose a small PNG or JPEG');
  const img=await createImageBitmap(f);img.close();
  const reader=new FileReader();reader.onload=()=>paint({...profile,logo:reader.result});reader.readAsDataURL(f);
 });
 el('clear').onclick=()=>{el('image').value='';paint({...profile,logo:''})};
-el('open').onchange=run(async()=>{const f=el('open').files[0];if(f.size>160000)throw Error('Profile too large');paint(validate(JSON.parse(await f.text())))});
+el('open').onchange=run(async()=>{
+ const f=el('open').files[0];if(!f)return;
+ // without this, choosing the same file again after editing fires no event and loads nothing
+ el('open').value='';
+ if(f.size>160000)throw Error('Profile too large');
+ let p;try{p=JSON.parse(await f.text())}catch{throw Error('Invalid brand profile')}
+ paint(p);
+});
 for(const k of ['json','abap'])el(k).onclick=run(()=>{
  const x=read(),a=document.createElement('a');a.download='brand.'+k;
  a.href=URL.createObjectURL(new Blob([k==='json'?JSON.stringify(x,null,2):code(x)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
