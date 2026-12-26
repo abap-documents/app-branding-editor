@@ -21,11 +21,13 @@ el('name').oninput=()=>paint({...preset(el('name').value),header:profile.header,
 el('settings').oninput=run(()=>paint(read()));
 el('image').onchange=run(async()=>{
  const f=el('image').files[0];if(!f)return;
+ // the same logo can be chosen again after a profile without it was loaded
+ el('image').value='';
  if(!['image/png','image/jpeg'].includes(f.type)||f.size>100000)throw Error('Choose a small PNG or JPEG');
  const img=await createImageBitmap(f);img.close();
  const reader=new FileReader();reader.onload=()=>paint({...profile,logo:reader.result});reader.readAsDataURL(f);
 });
-el('clear').onclick=()=>{el('image').value='';paint({...profile,logo:''})};
+el('clear').onclick=()=>{paint({...profile,logo:''})};
 el('open').onchange=run(async()=>{
  const f=el('open').files[0];if(!f)return;
  // without this, choosing the same file again after editing fires no event and loads nothing

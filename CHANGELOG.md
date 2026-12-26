@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.2
+
+- The same logo file can be chosen again after a profile without a logo was loaded. Nothing happened, because the browser reports no change for the same file.
+
 ## 0.1.1
 
 - Choosing the same profile file again after editing loads it again. Nothing happened, because the browser reports no change for the same file.

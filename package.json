@@ -1,6 +1,6 @@
 {
   "name": "app-branding-editor",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Visual editor for corporate design profiles shared across ABAP document formats",
   "license": "MIT",
   "repository": {
